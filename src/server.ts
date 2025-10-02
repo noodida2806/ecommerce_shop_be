@@ -1,9 +1,12 @@
+import 'reflect-metadata';
 import http from 'http';
 import app from './app';
-import { config } from './config';
 import { logger } from './utils/logger';
-// import connectDatabase from './db/Database';
+import dotenv from "dotenv";
+dotenv.config();
+import { connectDatabase } from './database/config/database.config';
 
+const port = process.env.PORT || 8000
 // Handling uncaught Exception
 process.on('uncaughtException', (err: Error) => {
   logger.error(`Error: ${err.message}`);
@@ -12,13 +15,13 @@ process.on('uncaughtException', (err: Error) => {
 });
 
 // Connect database
-// connectDatabase();
+connectDatabase();
 
 // Create server
-const server: http.Server = app.listen(config.port, () => {
-  logger.info(`🚀 Server is running on http://localhost:${config.port}`);
-  logger.info(`📝 Environment: ${config.nodeEnv}`);
-  logger.info(`🔗 API Prefix: ${config.apiPrefix}`);
+const server: http.Server = app.listen(port, () => {
+  logger.info(`  Server is running on http://localhost:${port}`);
+  logger.info(`  Environment: ${process.env.NODE_ENV}`);
+  logger.info(`  API Prefix: ${process.env.API_PREFIX}`);
 });
 
 // Unhandled promise rejection
